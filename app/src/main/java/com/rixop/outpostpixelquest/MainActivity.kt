@@ -125,7 +125,9 @@ class MainActivity : Activity() {
     private fun hideSystemBars() {
         WindowInsetsControllerCompat(window, window.decorView).apply {
             hide(WindowInsetsCompat.Type.systemBars())
-            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BY_SWIPE
+            // Compat name for "bars appear on swipe, then hide again" (the platform
+            // BEHAVIOR_SHOW_TRANSIENT_BY_SWIPE constant is not exposed by androidx.core 1.13).
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_BARS_BY_SWIPE
         }
     }
 
