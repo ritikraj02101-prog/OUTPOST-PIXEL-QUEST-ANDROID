@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Outpost" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/outpost_bg</item>
+        <item name="android:statusBarColor">@color/outpost_bg</item>
+        <item name="android:navigationBarColor">@color/outpost_bg</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>
