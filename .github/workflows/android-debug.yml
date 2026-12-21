@@ -26,8 +26,13 @@ jobs:
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Check preinstalled Android SDK
+        # ubuntu-latest ships an Android SDK at ANDROID_HOME. android-actions/setup-android@v3 was
+        # removed: it runs `sdkmanager tools`, which current cmdline-tools no longer support.
+        run: |
+          test -n "$ANDROID_HOME" || { echo "ANDROID_HOME is not set"; exit 1; }
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          command -v sdkmanager || { echo "sdkmanager not on PATH"; exit 1; }
 
       - name: Install SDK platform 35 and build-tools 35.0.0
         run: |
