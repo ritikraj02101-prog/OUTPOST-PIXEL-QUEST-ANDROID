@@ -48,3 +48,11 @@ Game source: copied from the latest `/home/claude/outpost` (only change: the ser
 - "Rotate your device" overlay is not needed: the app is locked to landscape.
 - Offline service worker cache: not needed, the game is bundled.
 - Back button in menus does nothing (the game's menus have on-screen Back buttons). Use the Home button to leave the app.
+
+## Status (22 Dec 2026): Render server connected, CI APK built
+
+- Server URL: `https://outpost-server-0whs.onrender.com` (`js/net/config.js`, mirrored in the bundled assets).
+- Debug APK built by GitHub Actions run `51029292905` on commit `c154109`: `app-debug.apk`, 2,395,582 bytes, package `com.rixop.outpostpixelquest`, targetSdk 35, INTERNET permission. Artifact `outpost-pixel-quest-debug-apk`.
+- **Not verified on a device.** The deployed server could not be reached from the development sandbox, so online login, Player ID, friends, duels and co-op against the Render server are untested.
+- **Open issue:** the mobile emulation check "multi-touch (hold right + tap jump)" fails intermittently when `serverUrl` is set (3 of 5 fresh runs failed; 0 of 4 failed with the placeholder). The root cause is not isolated. Treat multi-touch input as unverified until it is fixed.
+
