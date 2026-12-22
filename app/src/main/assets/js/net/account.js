@@ -154,6 +154,7 @@
         if (!NAME_RE.test(username || '')) throw { code: 'invalid_username' };
         const p = await this.ensureProvider();
         this.user = await p.signUp(email, pw);
+        setSignedInHint(true);
         await this.createProfile(username);
       });
     },
@@ -161,6 +162,7 @@
       return this.run(async () => {
         const p = await this.ensureProvider();
         this.user = await p.signIn(email, pw);
+        setSignedInHint(true);
         await this.refreshProfile();
       });
     },
@@ -168,6 +170,7 @@
       return this.run(async () => {
         const p = await this.ensureProvider();
         if (p) await p.signOut();
+        setSignedInHint(false);
         this.user = null; this.profile = null; this.wallet = null; this.msg = ''; this.msgKind = '';
         mode = 'login';
       });
@@ -302,8 +305,13 @@
 
   // Account button on the home screen (brand row). Adds no layout change to the main menu grid.
   OP.Account.homeButtonHtml = () => `<button class="accBtn" data-go="account">${t('account')}</button>`;
+  const SIGNED_IN_HINT = 'op.acc.signedIn';
+  function hasSignedInHint() { try { return localStorage.getItem(SIGNED_IN_HINT) === '1'; } catch (e) { return false; } }
+  function setSignedInHint(on) { try { if (on) localStorage.setItem(SIGNED_IN_HINT, '1'); else localStorage.removeItem(SIGNED_IN_HINT); } catch (e) { /* storage blocked: no hint */ } }
+  // Startup loads the Firebase SDK only for a player who was signed in last time (a local hint, never a secret).
+  // A new or signed-out player, and every Single Player session, makes no Firebase request at startup.
   OP.Account.boot = async () => {
-    if (!Acc.isConfigured() && !Acc.provider) return;
+    if (!Acc.provider && !hasSignedInHint()) return;
     try { await Acc.restoreSession(); } catch (e) { /* offline or SDK blocked: stay signed out */ }
   };
   OP.Account.boot();

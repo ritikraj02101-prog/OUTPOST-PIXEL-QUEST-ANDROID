@@ -1,13 +1,17 @@
-// Online account settings. FILL THESE IN after creating the Firebase project and deploying the server.
-// Values below are placeholders: accounts stay disabled until they are replaced.
-// Firebase web config values are public identifiers (not secrets), but do not commit real ones to a public repo.
+// Online account settings.
+// Firebase web config values are public client identifiers, not secrets. Firebase Admin / service-account
+// private keys must NEVER be placed in any client file; they belong only on the server (Render Secret File).
+// serverUrl is the deployed Render server (Colyseus + REST). Single Player never uses it and works offline.
 window.OP_NET = {
   // Render URL of the Colyseus/REST server, e.g. https://outpost-server.onrender.com (no trailing slash)
-  serverUrl: 'REPLACE_ME_SERVER_URL',
+  serverUrl: 'https://outpost-server-0whs.onrender.com',
   firebase: {
-    apiKey: 'REPLACE_ME_API_KEY',
-    authDomain: 'REPLACE_ME_AUTH_DOMAIN',
-    projectId: 'REPLACE_ME_PROJECT_ID',
-    appId: 'REPLACE_ME_APP_ID'
+    apiKey: 'AIzaSyA7bJCT6i1Ju7qd0aiXS0LKpngDsIqqFug',
+    authDomain: 'outpost-pixel-quest.firebaseapp.com',
+    projectId: 'outpost-pixel-quest',
+    storageBucket: 'outpost-pixel-quest.firebasestorage.app',
+    messagingSenderId: '871263836752',
+    appId: '1:871263836752:web:06e4a1be0a0382e0954f55',
+    measurementId: 'G-FR4PQZK7DH'
   }
 };
